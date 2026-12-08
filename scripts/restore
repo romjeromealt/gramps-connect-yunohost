@@ -3,9 +3,11 @@ source /usr/share/yunohost/helpers
 
 ynh_script_progression "Recreating the system user..."
 ynh_system_user_create --username="$app"
+
 PUID=$(id -u "$app")
 PGID=$(id -g "$app")
-VERSION="1.17.0"
+
+version="$(ynh_app_setting_get --app="$app" --key=version)"
 
 ynh_script_progression "Restoring files..."
 ynh_restore
