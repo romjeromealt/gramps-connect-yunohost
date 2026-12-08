@@ -4,7 +4,6 @@ source /usr/share/yunohost/helpers
 VERSION="1.17.0"
 PUID=$(id -u "$app")
 PGID=$(id -g "$app")
-SECRET_KEY="$secret_key"
 
 ynh_setup_source --dest_dir="$install_dir"
 mkdir -p "$data_dir"
