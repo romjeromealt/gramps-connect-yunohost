@@ -3,6 +3,8 @@ Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connec
 
 Réflexions supplémentaires pour l'autre frontend du projet : [gramps-web](https://github.com/gramps-project/gramps-web).
 
+![Screenshot of Gramps Web interface](https://github.com/gramps-project/gramps-web/blob/a0fd55aa280c8ba65473819a4b2590749555b610/screenshot.png)
+
 | Umbrel | YunoHost |
 | --- | --- |
 | `umbrel-app.yml` | `manifest.toml` |
