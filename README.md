@@ -39,7 +39,7 @@ gramps_ynh/                     ← racine du dépôt (votre repo GitHub)
 ├── hooks/                      (optionnel)
 ├── conf/                       ← tous les templates, copiés lors de l'installation
 │   ├── nginx.conf              ← le proxy_pass vers 127.0.0.1:__PORT__
-│   ├── grams.service           (systemd)
+│   ├── gramps-connect.service           (systemd)
 │   ├── docker-compose.yml      ← le compose tiny-host (image, ports, volume /data)
 │   └── grams.env               (config secrète : SECRET_KEY, etc.)
 ├── doc/
