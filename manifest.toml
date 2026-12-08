@@ -18,20 +18,6 @@ cpe = "cpe:2.3:a:doug_blank:gramps-connect:1.17.0:*:*:*:*:*:*:*"
 fund = "https://github.com/sponsors/dsblank"
 
 [resources]
-    [resources.sources.main]
-    url = "https://github.com/dsblank/gramps-connect/archive/refs/tags/v1.17.0.tar.gz"
-    # curl -L https://github.com/dsblank/gramps-connect/archive/refs/tags/v1.17.0.tar.gz | sha256sum
-    sha256 = "1ef0435d169d227510008184de4acb5e967de6162dff129c0cf80be16abc4921"
-    [resources.system_user]
-    [resources.install_dir]
-    [resources.data_dir]          # arbres SQLite, comptes, media, index, clé secrète
-    [resources.apt]
-    packages = "docker.io, docker-compose-v2"
-    [resources.permissions]
-    main.url = "/"
-    main.auth_header = false      # l'application gère son propre login
-    [resources.ports]
-    main.default = 5000
 
 [install]
     [install.domain]
