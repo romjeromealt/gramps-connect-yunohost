@@ -61,21 +61,25 @@ Le slogan Umbrel, « Your family tree in the browser, shared with your family »
 ## Propositions ##
 
 ```text
-gramps_ynh/                     ← racine du dépôt (votre repo GitHub)
-├── manifest.toml
-├── tests.toml                  ← scénarios de test pour package_check
-├── hooks/                      (optionnel)
-├── conf/                       ← tous les templates, copiés lors de l'installation
+gramps-connect-yunohost/        ← racine du dépôt
+├── manifest.toml               ← packaging v2 : ressources, [install], [integration]
+├── tests.toml                  ← scénarios de test (CI YunoHost)
+├── config_panel.toml           ← panneau « version » et « inscription libre »
+├── hooks/
+│   └── post_nftables           ← redémarre Docker si le pare-feu a effacé ses règles NAT
+├── conf/
 │   ├── nginx.conf              ← le proxy_pass vers 127.0.0.1:__PORT__
-│   ├── gramps-connect.service  (systemd)
-│   ├── docker-compose.yml      ← le compose tiny-host (image, ports, volume /data)
-│   └── gramps.env               (config secrète : SECRET_KEY, etc.)
+│   ├── gramps-connect.service  (systemd, durci)
+│   └── docker-compose.yml      ← le compose tiny-host (image, port, volume /data)
 ├── doc/
-│   ├── description.md          ← texte de la fiche catalogue
-│   └── post_install.md         ← « le premier compte admin se crée à la première ouverture »
-└── scripts/                    ← les scripts bash exécutés par YunoHost
-    ├── install                 ← crée le .env, copie les templates, démarre le service
-    ├── upgrade                 VERSION="nouvelle version"
+│   ├── PRE_INSTALL.md          ← prérequis (domaine dédié, RAM, disque)
+│   ├── POST_INSTALL.md         ← « le premier compte admin se crée à la première ouverture »
+│   └── ADMIN.md                ← fonctionnement global, grands public
+└── scripts/
+    ├── install                 ← version, garde Docker, compose, systemd, nginx
+    ├── upgrade                 ← version lue dans les settings
+    ├── change_url              ← régénère compose + nginx au changement de domaine
+    ├── config                  ← panneau de configuration
     ├── remove
     ├── backup
     └── restore
