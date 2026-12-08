@@ -8,7 +8,7 @@ description.fr = "Votre arbre généalogique dans le navigateur, à partager ave
 version = "1.17.0~ynh1"
 url = "https://dsblank.github.io/gramps-connect/"
 license = "AGPL-3.0"
-maintainers = ["Jé Rôme"]
+maintainer = "Jé Rôme"
 
 [upstream]
 code = "https://github.com/dsblank/gramps-connect"
