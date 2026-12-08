@@ -80,7 +80,7 @@ Ajoutez `--force` si l’application n’est pas encore validée.
 
 ## Template de l’unité systemd
 
-Ce fichier pilote votre application. YunoHost attend qu’il se trouve dans `conf/` — par exemple `conf/gramps-connect.service`. La ligne `ynh_add_systemd_config` du script `install` la copie vers `/etc/systemd/system/gramps-connect.service`, en remplaçant `__INSTALL_DIR__` par le chemin réel.
+Ce fichier pilote votre application. YunoHost attend qu’il se trouve dans `conf/` — par exemple `conf/gramps-connect.service`. La ligne `ynh_add_systemd_config` du script `install` copie vers `/etc/systemd/system/gramps-connect.service`, en remplaçant `__INSTALL_DIR__` par le chemin réel.
 
 Une unité systemd est un fichier de configuration qui indique au système comment démarrer, arrêter et surveiller un service. C’est comparable au rôle d’un fichier `docker-compose.yml` pour les conteneurs.
 
