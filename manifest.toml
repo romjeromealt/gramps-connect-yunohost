@@ -18,6 +18,16 @@ cpe = "cpe:2.3:a:doug_blank:gramps-connect:1.17.0:*:*:*:*:*:*:*"
 fund = "https://github.com/sponsors/dsblank"
 
 [resources]
+    [resources.system_user]
+    [resources.install_dir]
+    [resources.data_dir]          # arbres SQLite, comptes, media, index, clé secrète
+    [resources.apt]
+    packages = "docker.io, docker-compose-v2"
+    [resources.permissions]
+    main.url = "/"
+    main.auth_header = false      # l'application gère son propre login
+    [resources.ports]
+    main.default = 5000
 
 [install]
     [install.domain]
