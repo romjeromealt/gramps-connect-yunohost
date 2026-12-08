@@ -1,3 +1,5 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
 packaging_format = 2
 id = "gramps-connect"
 name = "Gramps Connect"
@@ -6,7 +8,7 @@ description.fr = "Votre arbre généalogique dans le navigateur, à partager ave
 version = "1.17.0~ynh1"
 url = "https://dsblank.github.io/gramps-connect/"
 license = "AGPL-3.0"
-maintainer = "Jé Rôme"
+maintainers = ["Jé Rôme"]
 
 [upstream]
 code = "https://github.com/dsblank/gramps-connect"
@@ -21,8 +23,6 @@ fund = "https://github.com/sponsors/dsblank"
     [resources.system_user]
     [resources.install_dir]
     [resources.data_dir]          # arbres SQLite, comptes, media, index, clé secrète
-    [resources.apt]
-    packages = "docker.io, docker-compose-v2"
     [resources.permissions]
     main.url = "/"
     main.auth_header = false      # l'application gère son propre login
