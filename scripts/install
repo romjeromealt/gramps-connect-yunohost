@@ -4,6 +4,10 @@ source /usr/share/yunohost/helpers
 version="1.17.0"
 ynh_app_setting_set --app="$app" --key=version --value="$version"
 
+registration="$(ynh_app_setting_get --app="$app" --key=registration)"
+REGISTRATION_DISABLED="true"
+[ "$registration" = "true" ] && REGISTRATION_DISABLED="false"
+
 PUID=$(id -u "$app")
 PGID=$(id -g "$app")
 
@@ -12,6 +16,7 @@ chown -R "$app:" "$install_dir" "$data_dir"
 
 ynh_add_config --template="docker-compose.yml" --destination="$install_dir/docker-compose.yml"
 
+ynh_script_progression "Registering systemd service..."
 ynh_add_systemd_config
 
 ynh_script_progression "Configuring nginx..."
