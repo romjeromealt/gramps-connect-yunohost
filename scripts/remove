@@ -2,7 +2,6 @@
 source /usr/share/yunohost/helpers
 
 ynh_systemd_action --service_name="$app" --action="stop"
-docker compose down
 ynh_remove_systemd_config
 docker compose -f "$install_dir/docker-compose.yml" down || true
 ynh_remove_app_dependencies
