@@ -1,4 +1,4 @@
-## Statut : bac à sable vs production
+# Statut : bac à sable vs production
 
 > **Ce dépôt est un banc d'essai expérimental.** Pour une installation réelle,
 > utilisez le paquet testé en production de dsblank :
@@ -13,7 +13,7 @@
 | Helpers | v2.0 (legacy) | v2.1 (style catalogue YunoHost 12) |
 | Orientation | essais + comparaison Umbrel/officiel | candidature catalogue officielle |
 
-# gramps-connect-yunohost
+## gramps-connect-yunohost
 <img alt="Package logo" src="https://github.com/YunoHost/yunohost-artwork/blob/ff73c399615f9f97eb49c651e50a5332bfae0e4a/fun/yunohostpackagingopposum.png" width=80>
 
 Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connect) pour [YunoHost](https://doc.yunohost.org/dev/packaging/).
