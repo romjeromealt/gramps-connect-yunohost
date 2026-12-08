@@ -7,6 +7,13 @@ Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connec
 
 Réflexions supplémentaires pour l'autre frontend du projet : [gramps-web](https://github.com/gramps-project/gramps-web).
 
+| Élément | Ce qu'il faudrait changer |
+| --- | --- |
+| Image | `ghcr.io/gramps-project/grampsweb:__VERSION__` (tags datés, bien publiés — plus simples à suivre que le fork) |
+| Environnement | `GRAMPSWEB_TREE` (arbre unique), `SECRET_KEY` (à stocker dans `data_dir` comme maintenant), `BASE_URL` |
+| Redis/Valkey | Recommandé pour les tâches de fond (imports, exports, e-mails) — YunoHost a une ressource `[resources.redis]` qui fournit ça proprement ; en mode simple il est facultatif |
+| nginx, permissions, data\_dir | **Identiques** — même API `/api`, même règle « domaine racine seulement », même volume `/data` |
+
 ![Screenshot of Gramps Web interface](https://github.com/gramps-project/gramps-web/blob/a0fd55aa280c8ba65473819a4b2590749555b610/screenshot.png)
 
 # Exemples existants
