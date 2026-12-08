@@ -31,5 +31,9 @@ get__main__service_registration() {
 
 set__main__service_registration() {
     ynh_app_setting_set --app="$app" --key=registration --value="$1"
+    REGISTRATION_DISABLED="true"
+    [ "$1" = "true" ] && REGISTRATION_DISABLED="false"
+    ynh_add_config --template="docker-compose.yml" --destination="$install_dir/docker-compose.yml"
+    ynh_systemd_action --service_name="$app" --action="restart"
     return 0
 }
