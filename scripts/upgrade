@@ -1,7 +1,8 @@
 #!/bin/bash
 source /usr/share/yunohost/helpers
 
-VERSION="1.17.0"          # remplacer par la nouvelle version à chaque release
+version="$(ynh_app_setting_get --app="$app" --key=version)"
+
 PUID=$(id -u "$app")
 PGID=$(id -g "$app")
 
