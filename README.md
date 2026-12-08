@@ -1,4 +1,6 @@
 # gramps-connect-yunohost
+<img alt="Package logo" src="https://github.com/YunoHost/yunohost-artwork/blob/ff73c399615f9f97eb49c651e50a5332bfae0e4a/fun/yunohostpackagingopposum.png" width=80>
+
 Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connect) pour [YunoHost](https://doc.yunohost.org/dev/packaging/)
 
 <img width="1489" height="704" alt="image" src="https://github.com/user-attachments/assets/1183bb72-520f-44fb-ace7-d88c84724697" />
@@ -6,6 +8,8 @@ Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connec
 Réflexions supplémentaires pour l'autre frontend du projet : [gramps-web](https://github.com/gramps-project/gramps-web).
 
 ![Screenshot of Gramps Web interface](https://github.com/gramps-project/gramps-web/blob/a0fd55aa280c8ba65473819a4b2590749555b610/screenshot.png)
+
+# Exemples existants
 
 | Umbrel | YunoHost |
 | --- | --- |
