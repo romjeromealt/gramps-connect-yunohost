@@ -1,0 +1,17 @@
+test_format = 1.0
+
+[default]
+
+    # -------------------------------
+    # Tests par défaut : installation à la racine d'un domaine, puis /path
+    # -------------------------------
+
+    [default.test_upgrade_from.<sha ou tag>]
+    name = "Upgrade from 1.17.0"
+    args.upgrade = "1.17.0~ynh1"
+
+    [multi_user]
+    # l'app gère ses propres comptes : pas de multi-user SSO à tester
+
+    [public]
+    # l'app est publique par défaut (permission main en visitors) : rien à changer
