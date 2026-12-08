@@ -1,3 +1,18 @@
+## Statut : bac à sable vs production
+
+> **Ce dépôt est un banc d'essai expérimental.** Pour une installation réelle,
+> utilisez le paquet testé en production de dsblank :
+>
+> ```bash
+> sudo yunohost app install https://github.com/dsblank/gramps_connect_ynh
+> ```
+>
+| | ce dépôt | [dsblank/gramps_connect_ynh](https://github.com/dsblank/gramps_connect_ynh) |
+| --- | --- | --- |
+| Rôle | laboratoire : tester les idées, préparer la convergence | **production** : helpers 2.1, `docker run`, sauvegarde SQLite cohérente, `change_url`, hook pare-feu, docs complètes |
+| Helpers | v2.0 (legacy) | v2.1 (style catalogue YunoHost 12) |
+| Orientation | essais + comparaison Umbrel/officiel | candidature catalogue officielle |
+
 # gramps-connect-yunohost
 <img alt="Package logo" src="https://github.com/YunoHost/yunohost-artwork/blob/ff73c399615f9f97eb49c651e50a5332bfae0e4a/fun/yunohostpackagingopposum.png" width=80>
 
@@ -21,9 +36,15 @@ Réflexions supplémentaires pour l'autre frontend du projet : [gramps-web](http
 | Umbrel | YunoHost |
 | --- | --- |
 | `umbrel-app.yml` | `manifest.toml` |
-| `docker-compose.yml` | scripts `install` / `upgrade` + service systemd (ou compose) |
-| Traefik (reverse proxy) | nginx + SSO YunoHost |
-| `exports/`, volumes | `/var/www/gramps/` + `/home/yunohost.app/gramps/` |
+| `docker-compose.yml` | scripts `install` / `upgrade` + `conf/docker-compose.yml` + unité systemd |
+| Traefik (reverse proxy, TLS) | nginx + certificat Let's Encrypt automatique |
+| `exports/`, volumes | `/var/www/gramps-connect/` (réglages) + `/home/yunohost.app/gramps-connect/` (données) |
+| port `3610` exposé en `http://…` | port local `5000` jamais exposé ; HTTPS seul, via nginx |
+| comptes de l'app uniquement | idem, plus le contrôle d'accès YunoHost (permission « visitors ») |
+| mises à jour via l'app store Umbrel | `yunohost app upgrade` (suffixe `~ynhX`) |
+| `docker logs` | `journalctl -u gramps-connect` + rotation des logs (10 Mo × 2) |
+| pas de sauvegarde intégrée | `yunohost backup create` / `restore` (données + réglages + conf web) |
+| pare-feu Umbrel | nftables YunoHost + hook `post_nftables` (réseau Docker) |
 
 Le paquet Umbrel utilise déjà l’image `tiny-host` (`ghcr.io/dsblank/gramps-connect:tiny-host-1.17.0`) : un conteneur unique avec SQLite, un worker de jobs intégré et des builds `amd64` et `arm64`. C’est donc la voie toute indiquée pour YunoHost : un seul service et un seul volume `/data`.
 
