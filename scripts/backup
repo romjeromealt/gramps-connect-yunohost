@@ -1,0 +1,12 @@
+#!/bin/bash
+source /usr/share/yunohost/helpers
+
+ynh_print_info "Declaring files to be backed up..."
+
+# Code + compose + unité systemd
+ynh_backup --src_path="$install_dir"
+ynh_backup --src_path="/etc/nginx/conf.d/$domain.d/$app.conf"
+ynh_backup --src_path="/etc/systemd/system/$app.service"
+
+# L'état complet de l'application : arbres SQLite, comptes, media, index, clé secrète
+ynh_backup --src_path="$data_dir"
