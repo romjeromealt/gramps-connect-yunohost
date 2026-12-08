@@ -1,6 +1,3 @@
-VERSION="1.17.0"
-PUID=$(id -u "$app")
-PGID=$(id -g "$app")
 services:
   web:
     image: ghcr.io/dsblank/gramps-connect:tiny-host-__VERSION__@sha256:292a235fe6b1b1dd3d6d1a4415e892e781e3e9dfd949581d4458c3809c208ef9
