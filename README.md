@@ -1,6 +1,25 @@
 # gramps-connect-yunohost
 paquet experimental de gramps-connect pour [yuohost](https://doc.yunohost.org/dev/packaging/)
 
+```text
+gramps_ynh/
+├── manifest.toml
+├── tests.toml
+├── hooks/                      (optionnel)
+├── conf/
+│   ├── nginx.conf
+│   ├── grams.service           (systemd)
+│   └── grams.env               (config secrète : SECRET_KEY, etc.)
+├── doc/
+│   ├── description.md
+│   └── post_install.md
+└── scripts/
+    ├── install
+    ├── upgrade
+    ├── remove
+    ├── backup
+    └── restore
+```
 ## Deux stratégies possibles
 
 ### Option 1 : encapsuler le docker-compose
