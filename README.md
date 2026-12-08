@@ -37,7 +37,7 @@ gramps_ynh/                     ← racine du dépôt (votre repo GitHub)
 │   └── post_install.md         ← « le premier compte admin se crée à la première ouverture »
 └── scripts/                    ← les scripts bash exécutés par YunoHost
     ├── install                 ← crée le .env, copie les templates, démarre le service
-    ├── upgrade
+    ├── upgrade                 VERSION="nouvelle version"
     ├── remove
     ├── backup
     └── restore
