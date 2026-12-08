@@ -68,6 +68,31 @@ yunohost app install /chemin/vers/gramps-connect-yunohost --debug
 ```
 Ajoutez `--force` si l’application n’est pas encore validée.
 
+## Template de l’unité systemd
+
+Ce fichier pilote votre application. YunoHost attend qu’il se trouve dans `conf/` — par exemple `conf/gramps-connect.service`. La ligne `ynh_add_systemd_config` du script `install` le copie vers `/etc/systemd/system/gramps-connect.service`, en remplaçant `__INSTALL_DIR__` par le chemin réel.
+
+Une unité systemd est un fichier de configuration qui indique au système comment démarrer, arrêter et surveiller un service. C’est comparable au rôle d’un fichier `docker-compose.yml` pour les conteneurs.
+
+### Ce que fait chaque ligne
+
+- **`[Unit]`** : définit les métadonnées et les dépendances. `Requires=docker.service` fait démarrer Docker avant le service.
+- **`Type=oneshot` et `RemainAfterExit=yes`** : la commande de démarrage (`docker compose up -d`) se termine après avoir lancé les conteneurs en arrière-plan. Sans `RemainAfterExit=yes`, systemd considérerait le service comme terminé et inactif.
+- **`WorkingDirectory=__INSTALL_DIR__`** : le chemin relatif `-f docker-compose.yml` est résolu dans `$install_dir`, où le script `install` a déposé le fichier Compose.
+- **`ExecStart` et `ExecStop`** : indiquent les commandes exécutées par `systemctl start` et `systemctl stop`, par exemple lorsque YunoHost démarre, arrête ou redémarre le paquet pendant une installation, une mise à jour ou un redémarrage du serveur.
+- **`ExecStartPre`** *(facultatif)* : télécharge la nouvelle image avant le démarrage. Cela simplifie la mise à niveau : changez `VERSION` dans le fichier Compose, puis lancez `ynh_systemd_action --action=restart`.
+- **`[Install]`** : `WantedBy=multi-user.target` permet au service de démarrer au lancement du système, comme la plupart des services YunoHost.
+
+### Flux de démarrage
+```text
+conf/gramps-connect.service
+        -- ynh_add_systemd_config -->
+/etc/systemd/system/gramps-connect.service
+```
+Ensuite, `ynh_systemd_action --service_name="$app" --action="start"` (où l’identifiant du paquet est `gramps-connect`) lance `systemctl start gramps-connect`. Celui-ci exécute `ExecStart`, qui démarre le conteneur `tiny-host`.
+
+Les journaux de l’application restent consultables avec `journalctl -u gramps-connect` et dans l’interface d’administration Web de YunoHost, comme pour les autres paquets.
+
 ## Deux stratégies possibles
 
 ### Option 1 : encapsuler le docker-compose
