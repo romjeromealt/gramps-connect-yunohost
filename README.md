@@ -52,7 +52,7 @@ Le fichier Compose transmet `PUID`/`PGID` (valeur `1000`) et `GRAMPSWEB_BASE_URL
 
 ## Première connexion
 
-Le premier compte administrateur se crée lors de la première ouverture de l’application. Les comptes familiaux se gèrent dans **Administration → Utilisateurs**. Reprenez cette information dans votre `post_install.md` YunoHost : c’est la première chose que l’utilisateur verra.
+Le premier compte administrateur se crée lors de la première ouverture de l’application. Les comptes familiaux se gèrent dans **Administration → Utilisateurs**. C'est documenté dans `doc/POST_INSTALL.md` du paquet : c'est la première chose que l'utilisateur verra.
 
 ## Description courte
 
@@ -87,7 +87,12 @@ gramps-connect-yunohost/        ← racine du dépôt
 
 Le lien entre chaque fichier template et le code qui l'utilise dans `scripts/install` :
 ```bash
-ynh_setup_source --dest_dir="$install_dir"                          # tarball GitHub
+# Garde Docker : installe docker.io/docker-compose-v2 seulement si absent
+# (docker.io entre en conflit avec un docker-ce déjà présent)
+if ! command -v docker >/dev/null 2>&1 || ! docker compose version >/dev/null 2>&1; then
+    ynh_install_app_dependencies docker.io docker-compose-v2
+fi
+# Plus de ynh_setup_source : tout le code applicatif est dans l'image tiny-host
 ynh_add_config --template="docker-compose.yml" \
                --destination="$install_dir/docker-compose.yml"      # conf/docker-compose.yml
 ynh_add_systemd_config                                              # conf/gramps-connect.service
@@ -142,7 +147,7 @@ Les journaux de l’application restent consultables avec `journalctl -u gramps-
 
 Vous réutilisez `deploy/docker-compose.yml` presque tel quel :
 
-- `[resources.apt]` installe `docker.io`, `docker-compose-v2` (ou le helper d’installation Docker).
+- Docker n'est installé que s'il est absent (garde `command -v docker` + `docker compose version` dans `scripts/install`) : un serveur tournant déjà avec docker-ce est conservé tel quel, et `[resources.apt]` a été retiré du manifest.
 - Le script d’installation copie le compose dans `$install_dir`, puis écrit un fichier `.env` à partir de `deploy/.env.example`, avec les valeurs YunoHost : `BASE_URL=https://$domain`, le port choisi par `ynh_find_port`, `SECRET_KEY` généré par `ynh_string_random` et les identifiants PostgreSQL.
 - Lancez `docker compose up -d` au lieu d’utiliser un service systemd. Mieux encore : créez une unité systemd qui exécute `docker compose up` et gère proprement le cycle de vie (`restart`, `journalctl`).
 - Nginx, dans `$path`, fait un simple `proxy_pass http://127.0.0.1:$port` et remplace Caddy, puisque YunoHost assure la terminaison TLS.
@@ -164,7 +169,7 @@ Le paquet devient alors trivial :
 ### Détails concrets à ne pas oublier
 
 - Le `docker-entrypoint.sh` amont attend PostgreSQL via `GRAMPSWEB_POSTGRES_HOST`. En mode `tiny-host`, ce bloc est inactif. Si vous conservez l’option PostgreSQL, provisionnez la base avec `[resources.database] type = "postgresql"`.
-- **`SECRET_KEY` :** stockez-la dans `conf/gramps.env` via `ynh_store_file_checksum` afin que les mises à jour la préservent.
+- **`SECRET_KEY` :** dans l'image `tiny-host`, la clé est gérée dans `/data` et survit aux mises à jour — le paquet n'a pas besoin de `gramps.env`. (Pour la variante officielle `gramps-web`, en revanche, `GRAMPSWEB_SECRET_KEY` est à provisionner dans le `data_dir`.)
 - **`GUNICORN_TIMEOUT` :** sa valeur par défaut est de 600 secondes pour permettre l’import de gros ZIP de médias (voir `.env.example`). Augmentez également `proxy_read_timeout` dans le modèle Nginx.
 - Testez avec `package_check` et une VM de test (voir la documentation YunoHost).
 
