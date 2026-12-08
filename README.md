@@ -1,5 +1,5 @@
 # gramps-connect-yunohost
-paquet experimental de gramps-connect pour [yuohost](https://doc.yunohost.org/dev/packaging/)
+paquet experimental de gramps-connect pour [YunoHost](https://doc.yunohost.org/dev/packaging/)
 
 | Umbrel | YunoHost |
 | --- | --- |
