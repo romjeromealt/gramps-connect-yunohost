@@ -179,12 +179,12 @@ Un paquet peut utiliser une image Docker comme source. À l’installation, [Yun
 
 Certaines applications du catalogue fonctionnent déjà ainsi. Lemmy, par exemple, est classé au niveau 8 : ses trois composants — le serveur, l’interface web et le service d’images — proviennent d’images Docker, pour les architectures amd64 et arm64. KitchenOwl utilise la même méthode, puis lance le programme extrait comme un service système classique.
 
-Cela pourrait nous permettre de réutiliser l’image prévue pour les petits serveurs : pas besoin d’installer Docker sur le serveur, et YunoHost continuerait de gérer nginx et les sauvegardes comme d’habitude. Ce serait aussi une voie réaliste pour intégrer l’application au catalogue officiel.
+Cela pourrait permettre de réutiliser l’image prévue pour les petits serveurs : pas besoin d’installer Docker sur le serveur, et YunoHost continuerait de gérer nginx et les sauvegardes comme d’habitude. Ce serait aussi une voie réaliste pour intégrer l’application au catalogue officiel.
 
 Il y a toutefois deux points à régler :
 
 - La version de l’outil d’extraction fournie par YunoHost ne prend en charge que [Docker Hub](https://hub.docker.com/). L’adresse du registre est inscrite directement dans le code (`registry-1.docker.io`), donc l’outil ne peut pas télécharger notre image depuis [ghcr.io](https://ghcr.io/). Il faudrait soit publier aussi l’image sur Docker Hub, soit faire ajouter la prise en charge de ghcr.io à YunoHost.
-- Notre image contient un système Debian complet, pas seulement un programme. L’environnement Python qu’elle contient dépend de sa propre version de Python et de ses bibliothèques ; il pourrait donc ne pas fonctionner directement sur le Debian du serveur. Il faudrait peut-être lancer le programme depuis le dossier extrait, en l’utilisant comme racine du système (`RootDirectory=` dans [systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)). C’est une hypothèse : je ne l’ai pas testée.
+- L'image contient un système Debian complet, pas seulement un programme. L’environnement Python qu’elle contient dépend de sa propre version de Python et de ses bibliothèques ; il pourrait donc ne pas fonctionner directement sur le Debian du serveur. Il faudrait peut-être lancer le programme depuis le dossier extrait, en l’utilisant comme racine du système (`RootDirectory=` dans [systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)). C’est une hypothèse non testée.
 
 **Mon conseil :** partir du mode `tiny-host`. Le dépôt le prévoit précisément pour ce type d’installation (NAS/Umbrel). Cela réduit le paquet YunoHost à un manifeste simple, un compose avec un seul service, un modèle Nginx et un script d’installation d’environ 20 lignes.
 
