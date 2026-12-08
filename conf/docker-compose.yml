@@ -7,6 +7,7 @@ services:
       PUID: "__PUID__"
       PGID: "__PGID__"
       GRAMPSWEB_BASE_URL: "https://__DOMAIN____PATH__"
+      GRAMPSWEB_REGISTRATION_DISABLED: "__REGISTRATION_DISABLED__"
     ports:
       - "127.0.0.1:__PORT__:5000"
     volumes:
