@@ -1,6 +1,13 @@
 # gramps-connect-yunohost
 paquet experimental de gramps-connect pour [yuohost](https://doc.yunohost.org/dev/packaging/)
 
+| Umbrel | YunoHost |
+| --- | --- |
+| `umbrel-app.yml` | `manifest.toml` |
+| `docker-compose.yml` | scripts `install` / `upgrade` + service systemd (ou compose) |
+| Traefik (reverse proxy) | nginx + SSO YunoHost |
+| `exports/`, volumes | `/var/www/gramps/` + `/home/yunohost.app/gramps/` |
+
 ```text
 gramps_ynh/
 ├── manifest.toml
