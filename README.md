@@ -8,6 +8,20 @@ paquet experimental de gramps-connect pour [yuohost](https://doc.yunohost.org/de
 | Traefik (reverse proxy) | nginx + SSO YunoHost |
 | `exports/`, volumes | `/var/www/gramps/` + `/home/yunohost.app/gramps/` |
 
+Le paquet Umbrel utilise déjà l’image `tiny-host` (`ghcr.io/dsblank/gramps-connect:tiny-host-1.17.0`) : un conteneur unique avec SQLite, un worker de jobs intégré et des builds `amd64` et `arm64`. C’est donc la voie toute indiquée pour YunoHost : un seul service et un seul volume `/data`.
+
+Le fichier Compose transmet `PUID`/`PGID` (valeur `1000`) et `GRAMPSWEB_BASE_URL`. Dans votre paquet, définissez `PUID`/`PGID` à partir de l’UID et du GID de l’utilisateur système créé par `[resources.system_user]`, et configurez `GRAMPSWEB_BASE_URL=https://$domain$path`. YunoHost fournit le HTTPS, contrairement à Umbrel, qui utilise `http://…:3610`.
+
+## Première connexion
+
+Le premier compte administrateur se crée lors de la première ouverture de l’application. Les comptes familiaux se gèrent dans **Administration → Utilisateurs**. Reprenez cette information dans votre `post_install.md` YunoHost : c’est la première chose que l’utilisateur verra.
+
+## Description courte
+
+Le slogan Umbrel, « Your family tree in the browser, shared with your family », peut servir de description courte en français et en anglais, ou être repris dans la fiche du catalogue.
+
+## Propositions ##
+
 ```text
 gramps_ynh/
 ├── manifest.toml
