@@ -41,7 +41,7 @@ gramps_ynh/                     ← racine du dépôt (votre repo GitHub)
 │   ├── nginx.conf              ← le proxy_pass vers 127.0.0.1:__PORT__
 │   ├── gramps-connect.service  (systemd)
 │   ├── docker-compose.yml      ← le compose tiny-host (image, ports, volume /data)
-│   └── grams.env               (config secrète : SECRET_KEY, etc.)
+│   └── gramps.env               (config secrète : SECRET_KEY, etc.)
 ├── doc/
 │   ├── description.md          ← texte de la fiche catalogue
 │   └── post_install.md         ← « le premier compte admin se crée à la première ouverture »
