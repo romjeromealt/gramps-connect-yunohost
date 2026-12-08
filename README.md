@@ -1,7 +1,7 @@
 # gramps-connect-yunohost
 <img alt="Package logo" src="https://github.com/YunoHost/yunohost-artwork/blob/ff73c399615f9f97eb49c651e50a5332bfae0e4a/fun/yunohostpackagingopposum.png" width=80>
 
-Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connect) pour [YunoHost](https://doc.yunohost.org/dev/packaging/)
+Paquet experimental de [gramps-connect](https://github.com/dsblank/gramps-connect) pour [YunoHost](https://doc.yunohost.org/dev/packaging/).
 
 <img width="1489" height="704" alt="image" src="https://github.com/user-attachments/assets/1183bb72-520f-44fb-ace7-d88c84724697" />
 
