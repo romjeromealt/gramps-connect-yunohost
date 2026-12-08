@@ -9,7 +9,7 @@ Réflexions supplémentaires pour l'autre frontend du projet : [gramps-web](http
 
 | Élément | Ce qu'il faudrait changer |
 | --- | --- |
-| Image | `ghcr.io/gramps-project/grampsweb:__VERSION__` (tags datés, bien publiés — plus simples à suivre que le fork) |
+| Image | `ghcr.io/gramps-project/grampsweb:__VERSION__` (tags datés, bien publiés — plus simples à suivre) |
 | Environnement | `GRAMPSWEB_TREE` (arbre unique), `SECRET_KEY` (à stocker dans `data_dir` comme maintenant), `BASE_URL` |
 | Redis/Valkey | Recommandé pour les tâches de fond (imports, exports, e-mails) — YunoHost a une ressource `[resources.redis]` qui fournit ça proprement ; en mode simple il est facultatif |
 | nginx, permissions, data\_dir | **Identiques** — même API `/api`, même règle « domaine racine seulement », même volume `/data` |
