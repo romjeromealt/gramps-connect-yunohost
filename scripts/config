@@ -1,0 +1,35 @@
+#!/bin/bash
+
+source /usr/share/yunohost/helpers
+
+# ---------------------------------------------------------------------------
+# Version de l'image
+# ---------------------------------------------------------------------------
+
+get__main__service_version() {
+    # Ce que le panneau affiche dans le champ
+    echo "$(ynh_app_setting_get --app="$app" --key=version)"
+}
+
+set__main__service_version() {
+    # $1 est la valeur saisie dans le panneau
+    ynh_app_setting_set --app="$app" --key=version --value="$1"
+    # On régénère le compose avec la nouvelle __VERSION__ et on redémarre :
+    # le ExecStartPre=docker compose pull tire la nouvelle image.
+    ynh_add_config --template="docker-compose.yml" --destination="$install_dir/docker-compose.yml"
+    ynh_systemd_action --service_name="$app" --action="restart"
+    return 0
+}
+
+# ---------------------------------------------------------------------------
+# Inscription libre
+# ---------------------------------------------------------------------------
+
+get__main__service_registration() {
+    echo "$(ynh_app_setting_get --app="$app" --key=registration)"
+}
+
+set__main__service_registration() {
+    ynh_app_setting_set --app="$app" --key=registration --value="$1"
+    return 0
+}
