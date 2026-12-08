@@ -23,24 +23,51 @@ Le slogan Umbrel, « Your family tree in the browser, shared with your family »
 ## Propositions ##
 
 ```text
-gramps_ynh/
+gramps_ynh/                     ← racine du dépôt (votre repo GitHub)
 ├── manifest.toml
-├── tests.toml
+├── tests.toml                  ← scénarios de test pour package_check
 ├── hooks/                      (optionnel)
-├── conf/
-│   ├── nginx.conf
+├── conf/                       ← tous les templates, copiés lors de l'installation
+│   ├── nginx.conf              ← le proxy_pass vers 127.0.0.1:__PORT__
 │   ├── grams.service           (systemd)
+│   ├── docker-compose.yml      ← le compose tiny-host (image, ports, volume /data)
 │   └── grams.env               (config secrète : SECRET_KEY, etc.)
 ├── doc/
-│   ├── description.md
-│   └── post_install.md
-└── scripts/
-    ├── install
+│   ├── description.md          ← texte de la fiche catalogue
+│   └── post_install.md         ← « le premier compte admin se crée à la première ouverture »
+└── scripts/                    ← les scripts bash exécutés par YunoHost
+    ├── install                 ← crée le .env, copie les templates, démarre le service
     ├── upgrade
     ├── remove
     ├── backup
     └── restore
 ```
+
+Le lien entre chaque fichier template et le code qui l'utilise dans `scripts/install` :
+```bash
+ynh_setup_source --dest_dir="$install_dir"                          # tarball GitHub
+ynh_add_config --template="docker-compose.yml" \
+               --destination="$install_dir/docker-compose.yml"      # conf/docker-compose.yml
+ynh_add_systemd_config                                              # conf/gramps-connect.service
+ynh_add_nginx_config                                                # conf/nginx.conf
+```
+## Deux règles à connaître sur ces templates
+
+- Les variables `__INSTALL_DIR__`, `__PORT__`, `__DOMAIN__`, `__PATH__`, `__DATA_DIR__` — ainsi que toute variable Bash définie dans le script, comme `__VERSION__` ou `__PUID__` — sont remplacées automatiquement lors de la copie.
+- `ynh_add_config` et `ynh_store_file_checksum` gardent une trace du contenu. Lors d’une mise à niveau, YunoHost ne remplace pas un fichier modifié manuellement sur le serveur et peut vous le signaler.
+
+Une fois le dépôt complet, lancez l’installation de test directement depuis l’URL :
+
+```bash
+yunohost app install https://github.com/romjeromealt/gramps-connect-yunohost --debug
+```
+Ou en local :
+
+```bash
+yunohost app install /chemin/vers/gramps-connect-yunohost --debug
+```
+Ajoutez `--force` si l’application n’est pas encore validée.
+
 ## Deux stratégies possibles
 
 ### Option 1 : encapsuler le docker-compose
