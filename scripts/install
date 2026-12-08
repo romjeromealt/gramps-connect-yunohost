@@ -1,8 +1,7 @@
 #!/bin/bash
 source /usr/share/yunohost/helpers
 
-secret_key=$(ynh_string_random --length=48)
-ynh_app_setting_set --app="$app" --key=secret_key --value="$secret_key"
+SECRET_KEY="$secret_key"
 
 ynh_setup_source --dest_dir="$install_dir"
 mkdir -p "$data_dir"
