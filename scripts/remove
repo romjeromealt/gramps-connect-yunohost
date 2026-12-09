@@ -7,3 +7,8 @@ docker compose -f "$install_dir/docker-compose.yml" down || true
 ynh_remove_app_dependencies
 ynh_remove_nginx_config
 ynh_secure_remove --file="$install_dir"
+
+# NB : $data_dir (arbres SQLite, médias, comptes, index, clé secrète) est
+# volontairement conservé. Réinstaller l'application retrouve l'état tel quel.
+# Pour tout supprimer : yunohost app remove $app --purge
+# Penser à une sauvegarde avant suppression : yunohost backup create --apps $app
