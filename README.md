@@ -188,3 +188,9 @@ Il y a toutefois deux points à régler :
 
 **Mon conseil :** partir du mode `tiny-host`. Le dépôt le prévoit précisément pour ce type d’installation (NAS/Umbrel). Cela réduit le paquet YunoHost à un manifeste simple, un compose avec un seul service, un modèle Nginx et un script d’installation d’environ 20 lignes.
 
+
+## Données à la désinstallation
+
+La désinstallation conserve les données (`$data_dir` : arbres SQLite, médias, comptes, index, clé secrète). Réinstaller l'application retrouve l'état tel quel.
+
+Pour tout supprimer : `yunohost app remove gramps-connect --purge`. Penser à une sauvegarde avant : `yunohost backup create --apps gramps-connect`.
