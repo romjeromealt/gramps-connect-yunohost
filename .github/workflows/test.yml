@@ -51,6 +51,9 @@ jobs:
           exit 1
         }
 
-      - name: Run image in a microVM
+      - name: Lancer l'image Gramps Connect dans Microsandbox
+        env:
+          GHCR_IMAGE: ${{ vars.GHCR_IMAGE }}
         run: |
-          msb run "$IMAGE" -- sh -lc 'echo "Image démarrée dans Microsandbox"'
+          msb run "$GHCR_IMAGE" --detach --name gramps-connect-test
+          msb ps
