@@ -1,0 +1,25 @@
+#!/bin/bash
+source /usr/share/yunohost/helpers
+
+version="$(ynh_app_setting_get --app="$app" --key=version)"
+version="${version:-1.17.0}"
+
+registration="$(ynh_app_setting_get --app="$app" --key=registration)"
+REGISTRATION_DISABLED="true"
+[ "$registration" = "true" ] && REGISTRATION_DISABLED="false"
+
+PUID=$(id -u "$app")
+PGID=$(id -g "$app")
+
+ynh_script_progression "Stopping service..."
+ynh_systemd_action --service_name="$app" --action="stop"
+
+ynh_script_progression "Updating nginx configuration..."
+ynh_change_url_nginx_config
+
+ynh_script_progression "Regenerating configuration..."
+ynh_add_config --template="docker-compose.yml" --destination="$install_dir/docker-compose.yml"
+
+ynh_script_progression "Starting service..."
+ynh_systemd_action --service_name="$app" --action="start"
+ynh_systemd_action --service_name="nginx" --action="reload"

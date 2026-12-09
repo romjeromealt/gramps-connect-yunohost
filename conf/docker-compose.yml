@@ -3,6 +3,11 @@ services:
     image: ghcr.io/dsblank/gramps-connect:tiny-host-__VERSION__
     restart: unless-stopped
     stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
     environment:
       PUID: "__PUID__"
       PGID: "__PGID__"
