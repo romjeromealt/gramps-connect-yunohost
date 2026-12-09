@@ -1,55 +1,16 @@
-name: Test GHCR image with Microsandbox
+name: Tests
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
   pull_request:
-
-permissions:
-  contents: read
-  packages: read
+  workflow_dispatch:
 
 jobs:
-  microsandbox:
-    # Configure ce runner avec l'étiquette "kvm".
-    runs-on: [self-hosted, linux, x64, kvm]
-    env:
-      IMAGE: ${{ vars.GHCR_IMAGE }}
-
+  test:
+    runs-on: [self-hosted, kvm]
     steps:
-      - name: Checkout
+      - name: Récupérer le dépôt
         uses: actions/checkout@v4
-
-      - name: Check KVM
-        run: |
-          test -e /dev/kvm || {
-            echo "::error::/dev/kvm absent : ce runner ne peut pas lancer Microsandbox."
-            exit 1
-          }
-
-      - name: Install Microsandbox
-        run: |
-          curl -fsSL https://install.microsandbox.dev | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      - name: Check Microsandbox
-        run: |
-          msb --version
-          msb doctor
-
-      - name: Login to GHCR
-        run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" |
-            msb registry login ghcr.io \
-              --username "${{ github.actor }}" \
-              --password-stdin
-
-      - name: Check image variable
-        run: test -n "$IMAGE" || {
-          echo "::error::Définis la variable de dépôt GHCR_IMAGE."
-          exit 1
-        }
 
       - name: Lancer l'image Gramps Connect dans Microsandbox
         env:
@@ -57,3 +18,8 @@ jobs:
         run: |
           msb run "$GHCR_IMAGE" --detach --name gramps-connect-test
           msb ps
+
+      - name: Tester le paquet avec package_check
+        uses: YunoHost-Apps/package_check_action@v2
+        with:
+          app-path: .
