@@ -1,3 +1,5 @@
+[![Tests](https://github.com/romjeromealt/gramps-connect-yunohost/actions/workflows/test.yml/badge.svg?event=push)](https://github.com/romjeromealt/gramps-connect-yunohost/actions/workflows/test.yml)
+
 # Statut : bac à sable vs production
 
 > **Ce dépôt est un banc d'essai expérimental.** Pour une installation réelle,
