@@ -7,7 +7,7 @@ if ! command -v docker >/dev/null 2>&1 || ! docker compose version >/dev/null 2>
 fi
 systemctl enable --now docker --quiet
 
-version="1.18.0"
+version="1.19.0"
 ynh_app_setting_set --app="$app" --key=version --value="$version"
 
 registration="$(ynh_app_setting_get --app="$app" --key=registration)"
