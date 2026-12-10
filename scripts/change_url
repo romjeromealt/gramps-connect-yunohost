@@ -2,7 +2,7 @@
 source /usr/share/yunohost/helpers
 
 version="$(ynh_app_setting_get --app="$app" --key=version)"
-version="${version:-1.17.0}"
+version="${version:-1.18.0}"
 
 registration="$(ynh_app_setting_get --app="$app" --key=registration)"
 REGISTRATION_DISABLED="true"
