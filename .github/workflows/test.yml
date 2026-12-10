@@ -1,39 +1,59 @@
 name: Tests
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
+  # Test 1 : l'image applicative tiny-host démarre-t-elle ? (micro-VM Microsandbox)
   image:
-    # Test 1 : l'image applicative démarre-t-elle ? (Microsandbox, micro-VM)
     runs-on: [self-hosted, kvm]
     steps:
-      - uses: actions/checkout@v4
-      - name: Démarrer l'image tiny-host
-        env:
-          GHCR_IMAGE: ${{ vars.GHCR_IMAGE }}
+      - name: Démarrer l'image tiny-host depuis ghcr.io
         run: |
-          msb run "$GHCR_IMAGE" --detach --name gramps-connect-test
-          sleep 15 && msb ps
-          # TODO: sonder http://<ip-msb>:5000 et échouer si absent
+          msb run "ghcr.io/dsblank/gramps-connect:tiny-host-1.17.0" \
+            --detach --name gramps-connect-test
+          sleep 15
+          msb ps
+
+      - name: Sonder le service (port 5000)
+        run: |
+          IP=$(msb ip gramps-connect-test)
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 5 "http://$IP:5000/" > /dev/null; then
+              echo "Le service répond sur http://$IP:5000/"
+              exit 0
+            fi
+            echo "Tentative $i/30 : le service ne répond pas encore..."
+            sleep 5
+          done
+          echo "Le service n'a pas répondu dans le délai imparti."
+          exit 1
+
       - name: Nettoyage
         if: always()
         run: msb rm gramps-connect-test || true
 
+  # Test 2 : le paquet s'installe-t-il sur un vrai YunoHost ? (conteneur LXC YunoHost préprovisionné sur le runner)
   package:
-    # Test 2 : le paquet s'installe-t-il sur un vrai YunoHost ? (LXC)
     runs-on: [self-hosted, ynh-lxc]
     steps:
       - uses: actions/checkout@v4
+
       - name: package_check
         env:
-          LXC_NAME: ynh-ci        # conteneur LXC YunoHost provisionné sur le runner
+          LXC_NAME: ynh-ci            # conteneur LXC YunoHost provisionné sur le runner
           YUNOHOST_IP: 10.0.0.2
-          APP: ${{ github.workspace }}
         run: |
           git clone --depth 1 https://github.com/YunoHost/package_check.git
-          cd package_check && ./package_check.sh "$APP"
-      - uses: actions/upload-artifact@v4
+          cd package_check
+          ./package_check.sh "$GITHUB_WORKSPACE"
+
+      - name: Publier les journaux
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: package_check-logs
           path: package_check/logs/
+          if-no-files-found: ignore
