@@ -48,7 +48,7 @@ Réflexions supplémentaires pour l'autre frontend du projet : [gramps-web](http
 | pas de sauvegarde intégrée | `yunohost backup create` / `restore` (données + réglages + conf web) |
 | pare-feu Umbrel | nftables YunoHost + hook `post_nftables` (réseau Docker) |
 
-Le paquet Umbrel utilise déjà l’image `tiny-host` (`ghcr.io/dsblank/gramps-connect:tiny-host-1.17.0`) : un conteneur unique avec SQLite, un worker de jobs intégré et des builds `amd64` et `arm64`. C’est donc la voie toute indiquée pour YunoHost : un seul service et un seul volume `/data`.
+Le paquet Umbrel utilise déjà l’image `tiny-host` (`ghcr.io/dsblank/gramps-connect:tiny-host-1.19.0`) : un conteneur unique avec SQLite, un worker de jobs intégré et des builds `amd64` et `arm64`. C’est donc la voie toute indiquée pour YunoHost : un seul service et un seul volume `/data`.
 
 Le fichier Compose transmet `PUID`/`PGID` (valeur `1000`) et `GRAMPSWEB_BASE_URL`. Dans votre paquet, définissez `PUID`/`PGID` à partir de l’UID et du GID de l’utilisateur système créé par `[resources.system_user]`, et configurez `GRAMPSWEB_BASE_URL=https://$domain$path`. YunoHost fournit le HTTPS, contrairement à Umbrel, qui utilise `http://…:3610`.
 
