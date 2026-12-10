@@ -16,7 +16,7 @@ website = "https://dsblank.github.io/gramps-connect/"
 admindoc = "https://dsblank.github.io/gramps-connect/"
 userdoc = "https://dsblank.github.io/gramps-connect/"
 support = "https://gramps.discourse.group/c/gramps-connect/35"
-cpe = "cpe:2.3:a:doug_blank:gramps-connect:1.18.0:*:*:*:*:*:*:*"
+cpe = "cpe:2.3:a:doug_blank:gramps-connect:1.19.0:*:*:*:*:*:*:*"
 fund = "https://github.com/sponsors/dsblank"
 
 [resources]
