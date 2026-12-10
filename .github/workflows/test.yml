@@ -1,25 +1,39 @@
 name: Tests
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
-  test:
+  image:
+    # Test 1 : l'image applicative démarre-t-elle ? (Microsandbox, micro-VM)
     runs-on: [self-hosted, kvm]
     steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
-
-      - name: Lancer l'image Gramps Connect dans Microsandbox
+      - uses: actions/checkout@v4
+      - name: Démarrer l'image tiny-host
         env:
           GHCR_IMAGE: ${{ vars.GHCR_IMAGE }}
         run: |
           msb run "$GHCR_IMAGE" --detach --name gramps-connect-test
-          msb ps
+          sleep 15 && msb ps
+          # TODO: sonder http://<ip-msb>:5000 et échouer si absent
+      - name: Nettoyage
+        if: always()
+        run: msb rm gramps-connect-test || true
 
-      - name: Tester le paquet avec package_check
-        uses: YunoHost-Apps/package_check_action@v2
+  package:
+    # Test 2 : le paquet s'installe-t-il sur un vrai YunoHost ? (LXC)
+    runs-on: [self-hosted, ynh-lxc]
+    steps:
+      - uses: actions/checkout@v4
+      - name: package_check
+        env:
+          LXC_NAME: ynh-ci        # conteneur LXC YunoHost provisionné sur le runner
+          YUNOHOST_IP: 10.0.0.2
+          APP: ${{ github.workspace }}
+        run: |
+          git clone --depth 1 https://github.com/YunoHost/package_check.git
+          cd package_check && ./package_check.sh "$APP"
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          app-path: .
+          name: package_check-logs
+          path: package_check/logs/
