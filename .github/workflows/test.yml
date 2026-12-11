@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Démarrer l'image tiny-host depuis ghcr.io
         run: |
-          msb run "ghcr.io/dsblank/gramps-connect:tiny-host-1.18.0" \
+          msb run "ghcr.io/dsblank/gramps-connect:tiny-host-1.19.0" \
             --detach --name gramps-connect-test
           sleep 15
           msb ps
