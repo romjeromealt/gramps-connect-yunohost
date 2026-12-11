@@ -6,26 +6,24 @@ name = "Gramps Connect"
 description.en = "Your family tree in the browser, shared with your family."
 description.fr = "Votre arbre généalogique dans le navigateur, à partager avec votre famille."
 version = "1.19.0~ynh1"
-url = "https://dsblank.github.io/gramps-connect/"
-license = "AGPL-3.0"
-maintainer = "Jé Rôme"
+maintainers = ["Jé Rôme"]
 
 [upstream]
-code = "https://github.com/dsblank/gramps-connect"
+license = "AGPL-3.0"
 website = "https://dsblank.github.io/gramps-connect/"
+code = "https://github.com/dsblank/gramps-connect"
 admindoc = "https://dsblank.github.io/gramps-connect/"
 userdoc = "https://dsblank.github.io/gramps-connect/"
-support = "https://gramps.discourse.group/c/gramps-connect/35"
-cpe = "cpe:2.3:a:doug_blank:gramps-connect:1.19.0:*:*:*:*:*:*:*"
+cpe = "cpe:2.3:a:doug_blank:gramps-connect"
 fund = "https://github.com/sponsors/dsblank"
 
 [resources]
     [resources.system_user]
     [resources.install_dir]
-    [resources.data_dir]          # arbres SQLite, comptes, media, index, clé secrète
+    [resources.data_dir]
     [resources.permissions]
     main.url = "/"
-    main.auth_header = false      # l'application gère son propre login
+    main.auth_header = false
     [resources.ports]
     main.default = 5000
 
@@ -38,8 +36,10 @@ fund = "https://github.com/sponsors/dsblank"
 
 [integration]
     yunohost = ">= 12.0"
-    architectures = "amd64, arm64"
+    architectures = ["amd64", "arm64"]
     multi_instance = false
+    ldap = "not_relevant"
+    sso = "not_relevant"
     disk = "500M"
     ram.build = "100M"
-    ram.runtime = "768M"   # 1G recommandé
+    ram.runtime = "768M"
