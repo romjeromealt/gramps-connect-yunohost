@@ -1,4 +1,61 @@
+[Unit]
+Description=Gramps Connect (family tree), in a Docker container
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
 [Service]
+Type=simple
+# The service itself runs as root because it drives Docker; inside the
+# container, the app runs as the __APP__ user (PUID/PGID in the env file).
+ExecStartPre=-/usr/bin/docker rm --force __APP__
+# --network host: the container shares the server's network, so it can
+# reach YunoHost's mail server on 127.0.0.1, and it doesn't depend on
+# Docker's own network rules, which a YunoHost firewall reload deletes.
+# The web server listens on 127.0.0.1 only (GUNICORN_BIND in the env file).
+ExecStart=/usr/bin/docker run --rm --name __APP__ \
+    --env-file __INSTALL_DIR__/gramps-connect.env \
+    --network host \
+    --volume __DATA_DIR__:/data \
+    --log-opt max-size=10m --log-opt max-file=2 \
+    __IMAGE__
+ExecStop=/usr/bin/docker stop --time 30 __APP__
+TimeoutStartSec=120
+TimeoutStopSec=45
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/__APP__/__APP__.log
+StandardError=inherit
+
+# Sandboxing. These apply to the docker client, which only talks to
+# Docker's socket; the container itself is sandboxed by Docker.
+# Details: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# Docker's socket belongs to root, so the client needs one capability only:
+# to read the env file inside the install folder, which belongs to __APP__.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+
+[Install]
+WantedBy=multi-user.target[Service]
 User=gramps-connect
 Group=gramps-connect
 NoNewPrivileges=true
