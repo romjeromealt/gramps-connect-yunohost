@@ -1,0 +1,5 @@
+[Service]
+User=gramps-connect
+Group=gramps-connect
+NoNewPrivileges=true
+PrivateTmp=true
