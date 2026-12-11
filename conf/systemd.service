@@ -5,7 +5,8 @@ Wants=network-online.target
 Requires=docker.service
 
 [Service]
-User=__APP__
+User=gramps-connect
+Group=gramps-connect
 Type=simple
 # The service itself runs as root because it drives Docker; inside the
 # container, the app runs as the __APP__ user (PUID/PGID in the env file).
