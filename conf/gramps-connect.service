@@ -33,5 +33,25 @@ SystemCallArchitectures=native
 SystemCallFilter=@system-service
 SystemCallErrorNumber=EPERM
 
+# Sandboxing options to harden security (baseline from YunoHost example_ynh)
+# Doc: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
+# NB : ExecStart appelle le client docker compose (via /var/run/docker.sock).
+# Si le service échoue après durcissement, premiers suspects :
+# SystemCallFilter et ProtectProc — commenter la ligne fautive et retester.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProtectSystem=full
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+
 [Install]
 WantedBy=multi-user.target
